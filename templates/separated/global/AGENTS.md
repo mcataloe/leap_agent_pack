@@ -1,10 +1,10 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: global
-  version: 0.2.0-candidate.2
+  version: 0.2.0-candidate.3
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_agent_pack
-  last_updated: 2026-11-20
+  last_updated: 2026-12-06
   local_modification_notes: Record downstream edits here.
 END_LEAP_AGENT_PACK_TEMPLATE
 -->
@@ -27,7 +27,7 @@ LEAP keeps agent-assisted work grounded in repository evidence, bounded in scope
 4. This LEAP Core.
 5. Existing code, tests, docs, and conventions.
 
-When instructions conflict, prefer the more specific, current, and safer one.
+Lower layers may add or tighten rules. None relaxes a hard stop, honest verification, or a program constant (https://github.com/mcataloe/leap_framework/blob/main/docs/program-profile.md); only the profile's owner changes a constant. Otherwise prefer the more specific, current, and safer instruction.
 
 ## Inspect first; ask only what matters
 
