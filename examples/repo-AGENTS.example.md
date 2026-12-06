@@ -64,6 +64,7 @@ npm run build
 
 ## Branches and commits
 
+- Base branch: `main`
 - Branch from `main` as `VER-<ticket>-short-name`; one ticket per PR; squash merge.
 
 <!-- LEAP_PROJECT_SECTION_END -->

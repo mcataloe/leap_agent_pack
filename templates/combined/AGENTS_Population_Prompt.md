@@ -35,7 +35,14 @@ Populate the project section:
   (identity keys, migration immutability, contract shapes, security
   boundaries, files not to split). Skip generic advice; LEAP Core covers it.
 - Project stop conditions, each with an approver.
-- Branch, PR, and commit conventions.
+- Branch, PR, and commit conventions, and the base branch work starts from
+  and lands on. Read the remote's default branch
+  (git symbolic-ref refs/remotes/origin/HEAD), then ask the owner whether
+  work starts from a different branch, such as a develop branch in an
+  environment-promotion workflow. Write TBD plus that question until answered.
+- Orchestration (optional): fill it only if the owner adopts the LEAP
+  Orchestrator Pattern; otherwise delete the subsection. Read the tracker's
+  blocked status from its workflow; never invent a status name.
 
 Editing rules:
 - Edit only the project section. Preserve every marker exactly.
