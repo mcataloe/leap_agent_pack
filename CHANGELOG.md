@@ -2,79 +2,81 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## 0.2.0-candidate.7 - Unreleased
+## 0.2.0 - 2026-12-06
+
+### 0.2.0-candidate.7
 
 Not breaking. Adds versioning and release tooling; nothing to do downstream.
 
-### Added
+#### Added
 
 - `scripts/release.py` (standard library only): `current`, `candidate [--next minor|patch|major]`, `release`, `tag`, `notes`, `check`, and `selftest`. A candidate bump updates the manifest, every template's metadata, and the README together, and adds its CHANGELOG heading. A release drops the candidate suffix and rolls every unreleased section into one `## X.Y.Z - DATE` section. This candidate was made with it.
 - `.github/workflows/prepare-release.yml`: a manual workflow that bumps the candidate or prepares a release, runs the checks, and opens a PR. `.github/workflows/publish-release.yml`: when a release PR merges, creates the tag `leap-agent-pack-vX.Y.Z` and a GitHub Release from the CHANGELOG section. `check.yml` runs `release.py check` and `selftest`.
 - `docs/install-and-upgrade.md`: how to bump and release.
 
-### Fixed
+#### Fixed
 
 - The `## 0.2.0-candidate.3` heading, lost when candidate.4 was added, is restored, so those entries no longer appear under candidate.4.
 
-## 0.2.0-candidate.6 - Unreleased
+### 0.2.0-candidate.6
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate5-to-020-candidate6). Follows the framework's four orchestrator rules.
 
-### Changed
+#### Changed
 
 - Repository and combined templates: `max-helpers-per-agent: none` (was 3) plus optional `max-agents-per-work-item` and `max-agents-per-session`, default `none`; the tracker line now maps started, ready-for-review, done, and blocked, with an optional tracker approval bundles line. Population prompts read all four statuses from the tracker's workflow.
 - Orchestrator overlay: the pattern caps work items, not agents, and reports when the runtime ceiling is hit; it resumes existing durable state before starting an item; it moves tracker statuses only through the mapping and approval bundles; after any landing, active work items merge the base branch at their next phase boundary and their claims are re-checked before the next gate.
 - Implementor overlay: merge the base branch at the next phase boundary after anything lands.
 - `docs/native-delegation-adapters.md`: the runtime's concurrency ceiling is usually the binding limit, since the pattern's agent caps default to `none`.
 
-## 0.2.0-candidate.5 - Unreleased
+### 0.2.0-candidate.5
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate4-to-020-candidate5). Follows the framework's orchestrator pattern revisions.
 
-### Added
+#### Added
 
 - Repository and combined templates: `intake-ranking` and plan-gates lines in the optional Orchestration subsection, and the `landing: local` option (with `approval-signal: orchestrator`) for repositories with no PR flow. Population prompts record plan gates only from documented process and git-ignore `.leap/local.md` only.
 - `.gitignore`: ignores `__pycache__/` and compiled Python files.
 
-### Changed
+#### Changed
 
 - Orchestrator overlay: an intake list the user approves; plan gates before the implementor; local landing where the user publishes; parking that pushes whenever a shared remote exists, uses a committed `.leap/handoffs/` file without a PR, and asks before pushing when no secret scanner is available.
 - Architect overlay: claims include shared number sequences and shared runtime resources.
 - Reviewer overlay: scanners that run only in CI are reported as pending; local substitutes are reported as substitutes.
 
-### Removed
+#### Removed
 
 - `scripts/__pycache__/check_pack.cpython-313.pyc`, committed by mistake in candidate.4.
 
-## 0.2.0-candidate.4 - Unreleased
+### 0.2.0-candidate.4
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate3-to-020-candidate4).
 
-### Added
+#### Added
 
 - `templates/execution/orchestrator.md`: optional overlay for the framework's [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md), listed in the manifest, `docs/optional-execution-roles.md`, the README, and the example context manifest.
 - Repository and combined templates: a `Base branch:` line under "Branches and commits", and an optional "Orchestration" subsection with the pattern's settings and defaults. Population prompts read the remote's default branch, ask whether work starts from another branch, and fill the Orchestration subsection only when the owner adopts the pattern.
 - `docs/native-delegation-adapters.md`: "Orchestrator pattern adapters" for Claude Code (flat dispatch, nesting depth, questions returned to the orchestrator, resuming, concurrency), Codex (unverified; sequential), code hosts (author self-approval, merge queue availability, head-commit guard), and notifications.
 
-### Changed
+#### Changed
 
 - Architect, implementor, and reviewer overlays: guidance under an orchestrator; the reviewer adds the story check and a parallel security pass. Removed the stale note that their framework link needed Framework PR #25.
 
-## 0.2.0-candidate.3 - Unreleased
+### 0.2.0-candidate.3
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate2-to-020-candidate3).
 
-### Changed
+#### Changed
 
 - LEAP Core synced with the framework's `docs/leap-core.md`: lower layers may add or tighten rules, but none relaxes a hard stop, honest verification, or a program constant. Program constants come from the framework's new optional [program profile](https://github.com/mcataloe/leap_framework/blob/main/docs/program-profile.md).
 - Repository template and example: "Rules in this file take precedence over LEAP Core for this repository" is replaced, because it let a repository file relax a hard stop. Repository rules now add to or tighten LEAP Core.
 - `docs/execution-continuity.md` no longer names a specific external coordination tool; it says the guidance needs no coordination software.
 
-## 0.2.0-candidate.2 - Unreleased
+### 0.2.0-candidate.2
 
 Breaking template-structure change. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate-or-earlier-to-020-candidate2).
 
-### Changed
+#### Changed
 
 - Managed sections of the global and combined templates are now LEAP Core: about 600 words, embedded verbatim from the framework's `docs/leap-core.md`. LEAP Core adds the Materiality Gate with No Gate, the lightest-workflow ladder, Cleanup and Validation routing, and the four verification states. It drops the always-loaded planning hierarchy, Planning Boundary Review, E0–E4 tiers, and the 13-step work pattern.
 - Repository template reduced from about 1,980 to 275 words of project-specific slots. Planning sources become one optional line, Baseline State becomes one line, and every stop condition names an approver.
@@ -84,12 +86,12 @@ Breaking template-structure change. See [Install, Upgrade, and Customize](docs/i
 - Documentation collapsed into `README.md` (setups, per-tool table, macOS/Linux and Windows install), `docs/install-and-upgrade.md`, and `docs/skills-installation.md`.
 - Manifests consolidated into `manifests/latest.json`.
 
-### Added
+#### Added
 
 - `scripts/check_pack.py` and a CI workflow: markers, metadata versus manifest, manifest-to-file consistency, LEAP Core drift (also against the framework), word budgets, links, and anchors.
 - Per-tool setup table for Codex and Claude Code, and a "guardrails beyond instructions" section.
 
-### Reconciled with `main` (#5–#9)
+#### Reconciled with `main` (#5–#9)
 
 The work merged to `main` after #4 is kept and adapted to the slimmer structure:
 
@@ -98,15 +100,15 @@ The work merged to `main` after #4 is kept and adapted to the slimmer structure:
 - #7 `docs/native-delegation-adapters.md`, #8 `docs/optional-execution-roles.md` and role overlays, and #9 `docs/execution-continuity.md` and continuity templates: kept unchanged apart from links. All of `templates/execution/` is listed in `manifests/latest.json`, and the README links them under "Optional add-ons".
 - Links that #5–#9 added to the removed quickstart, upgrade, customization, and versioning docs now live in the README and `docs/install-and-upgrade.md`.
 
-### Removed
+#### Removed
 
 - `docs/quickstart.md`, `docs/LEAP_AGENTS_Quickstart.md`, `docs/LEAP_AGENTS_Separate_Global_and_Repo_Method.md`, `docs/upgrade-guide.md`, `docs/customization-guide.md`, `docs/versioning.md` (merged into the README and `docs/install-and-upgrade.md`).
 - `manifests/template-inventory.json`, `manifests/compatibility.json` (merged into `manifests/latest.json`).
 - `examples/global-AGENTS.example.md`, `examples/combined-local-trial-AGENTS.example.md` (identical to the templates).
 
-## 0.2.0-candidate - Unreleased
+### 0.2.0-candidate
 
-### Added
+#### Added
 
 - Added advisory delivery-capacity estimation rules to separated global/repo and combined templates, and external system-of-record pointers in editable project sections (#5).
 - Extended population prompts to locate approved work-tracker and allocation sources without importing a live roster or individual activity history (#5).
@@ -136,7 +138,7 @@ The work merged to `main` after #4 is kept and adapted to the slimmer structure:
 - Added parallel-Initiative and current traceability examples.
 - Added migration notes to `manifests/latest.json` and compatibility details to `manifests/compatibility.json`.
 
-### Changed
+#### Changed
 
 - Updated global, repository, and combined canonical templates.
 - Required validation/capability analysis before execution-surface selection and prohibited cost optimization from weakening Definition of Done.
@@ -150,14 +152,14 @@ The work merged to `main` after #4 is kept and adapted to the slimmer structure:
 - Corrected manifests and navigation to use the repository's real canonical paths under `templates/separated/` and `templates/combined/`.
 - Removed manifest claims that nonexistent top-level `global/`, `repo/`, `combined/`, or compatibility mirror files are canonical.
 
-### Compatibility
+#### Compatibility
 
 - No release tag has been created.
 - Existing downstream Layer-based guidance remains a supported migration input.
 - Downstream updates remain manual and review-based.
 - Project-specific and local-override sections must be preserved during updates.
 
-### Previous unreleased candidate work
+#### Previous unreleased candidate work
 
 - Added setup-scenario guidance for separated, repository-only, and combined local-trial adoption.
 - Added Agent Pack manifests and inventory.
