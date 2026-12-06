@@ -24,6 +24,13 @@ Upgrades are manual. Never overwrite project guidance automatically.
 4. Update the metadata version and `last_updated`.
 5. Ask the agent to quote the LEAP Core heading to confirm the file loads.
 
+### From 0.2.0-candidate.5 to 0.2.0-candidate.6
+
+Additive. Markers, the managed section, and LEAP Core are unchanged.
+
+- **Repository files that use the Orchestration subsection:** `max-helpers-per-agent` now defaults to `none`; set a number only if you want a cap. Optionally add `max-agents-per-work-item` and `max-agents-per-session` (default `none`). Replace the single tracker blocked-status line with the started, ready-for-review, done, and blocked mapping, and add tracker approval bundles if the owner wants them.
+- **Execution overlays:** the orchestrator resumes existing work before starting an item, moves tracker statuses through the mapping, and keeps active branches current after each landing; the implementor merges the base branch at its next phase boundary.
+
 ### From 0.2.0-candidate.4 to 0.2.0-candidate.5
 
 Additive. Markers, the managed section, and LEAP Core are unchanged.
