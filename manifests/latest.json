@@ -1,8 +1,8 @@
 {
   "name": "leap-agent-pack",
   "repository": "https://github.com/mcataloe/leap_agent_pack",
-  "version": "0.2.0-candidate.7",
-  "status": "unreleased candidate; no release tag",
+  "version": "0.2.0",
+  "status": "released; tag leap-agent-pack-v0.2.0",
   "lastUpdated": "2026-12-06",
   "compatibleLeapFramework": ">=0.1.0 <1.0.0",
   "leapCore": "https://github.com/mcataloe/leap_framework/blob/main/docs/leap-core.md",
