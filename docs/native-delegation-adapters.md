@@ -44,6 +44,29 @@ This is an instruction policy, **not** a native enablement switch, an access-con
 - Distinguish ordinary delegated subagents from experimental agent teams, where available. Verify rollout status, enablement, worktree/isolation behavior, and organization policy before adopting either.
 - Consult the [official Claude Code documentation](https://code.claude.com/docs/en/sub-agents) and [settings reference](https://code.claude.com/docs/en/settings) before writing executable configuration.
 
+## Orchestrator pattern adapters
+
+How the optional [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md) maps onto runtimes and code hosts. Facts below were read from vendor documentation on 2026-12-06; re-check them against your installed version before relying on them.
+
+**Claude Code** ([subagents](https://code.claude.com/docs/en/sub-agents)):
+
+- Run the orchestrator as the main conversation. Start the architect, implementor, and reviewer as subagents from it (flat dispatch); role helpers run one level below them, and a security helper's own helpers one level below that.
+- By default a subagent can start subagents of its own up to three layers below the main conversation; `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` changes the limit, and `1` turns nesting off.
+- Subagents cannot use `AskUserQuestion`. Questions come back to the orchestrator in the subagent's result, and the orchestrator asks the user.
+- Resume a role with `SendMessage`; a resumed subagent keeps its conversation history. Each new invocation starts a fresh instance.
+- At least 20 subagents can run at once in a session by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). Count helpers against this when setting `max-active-work-items` and `max-helpers-per-agent`.
+- Role definitions can live in `.claude/agents/`. Agent teams, where available, are a separate feature; verify rollout and isolation before using them for roles.
+
+**Codex:** orchestrator support is unverified. Run work items sequentially with the same Definition of Done until a trial records how Codex agents nest, resume, and return questions.
+
+**Code hosts:**
+
+- GitHub: pull request authors cannot approve their own pull requests, so `approval-signal: code-host` needs agents to open PRs from an identity other than the approving user. Merge queues are available in public repositories owned by organizations and in private repositories of organizations on GitHub Enterprise Cloud; personal repositories use `landing: pr-order`.
+- GitLab: projects can prevent approval by the merge request's author (a Premium and Ultimate setting).
+- Both hosts' merge APIs accept the expected head commit and refuse the merge if the head has moved. Always pass it.
+
+**Notifications:** a notification adapter shows full summaries only on the user's machine. Anything it sends elsewhere (a phone push, a chat message) carries no project content, for example "work item 3: one question waiting".
+
 ## Worker contract
 
 For every delegated task capture: approved Build Unit or bounded scope; source truth and inputs; deliverable; prerequisites; allowed tools and paths; no-touch files; reasoning requirement (not an invented SKU); tests/evidence; stop/escalation criteria; integration owner.
