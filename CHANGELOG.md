@@ -2,6 +2,20 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.2.0-candidate.7 - Unreleased
+
+Not breaking. Adds versioning and release tooling; nothing to do downstream.
+
+### Added
+
+- `scripts/release.py` (standard library only): `current`, `candidate [--next minor|patch|major]`, `release`, `tag`, `notes`, `check`, and `selftest`. A candidate bump updates the manifest, every template's metadata, and the README together, and adds its CHANGELOG heading. A release drops the candidate suffix and rolls every unreleased section into one `## X.Y.Z - DATE` section. This candidate was made with it.
+- `.github/workflows/prepare-release.yml`: a manual workflow that bumps the candidate or prepares a release, runs the checks, and opens a PR. `.github/workflows/publish-release.yml`: when a release PR merges, creates the tag `leap-agent-pack-vX.Y.Z` and a GitHub Release from the CHANGELOG section. `check.yml` runs `release.py check` and `selftest`.
+- `docs/install-and-upgrade.md`: how to bump and release.
+
+### Fixed
+
+- The `## 0.2.0-candidate.3` heading, lost when candidate.4 was added, is restored, so those entries no longer appear under candidate.4.
+
 ## 0.2.0-candidate.6 - Unreleased
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate5-to-020-candidate6). Follows the framework's four orchestrator rules.
@@ -46,6 +60,7 @@ Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#
 
 - Architect, implementor, and reviewer overlays: guidance under an orchestrator; the reviewer adds the story check and a parallel security pass. Removed the stale note that their framework link needed Framework PR #25.
 
+## 0.2.0-candidate.3 - Unreleased
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate2-to-020-candidate3).
 
