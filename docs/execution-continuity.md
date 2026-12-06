@@ -2,7 +2,7 @@
 
 Purpose: preserve a verifiable handoff across separate agent sessions and turn successful corrections into reusable guidance **without creating a second source of project truth**.
 
-This optional guidance builds on existing LEAP [execution routing](https://github.com/mcataloe/leap_framework/blob/main/docs/execution-routing.md) and the [execution roles contract](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md). It complements the optional [execution role overlays](optional-execution-roles.md). It does not require Mission Control software, native agent teams, a message inbox, or new project status names.
+This optional guidance builds on existing LEAP [execution routing](https://github.com/mcataloe/leap_framework/blob/main/docs/execution-routing.md) and the [execution roles contract](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md). It complements the optional [execution role overlays](optional-execution-roles.md). It does not require coordination software, native agent teams, a message inbox, or new project status names.
 
 ## Four separate kinds of information
 

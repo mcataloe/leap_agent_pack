@@ -10,6 +10,7 @@ Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#
 
 - LEAP Core synced with the framework's `docs/leap-core.md`: lower layers may add or tighten rules, but none relaxes a hard stop, honest verification, or a program constant. Program constants come from the framework's new optional [program profile](https://github.com/mcataloe/leap_framework/blob/main/docs/program-profile.md).
 - Repository template and example: "Rules in this file take precedence over LEAP Core for this repository" is replaced, because it let a repository file relax a hard stop. Repository rules now add to or tighten LEAP Core.
+- `docs/execution-continuity.md` no longer names a specific external coordination tool; it says the guidance needs no coordination software.
 
 ## 0.2.0-candidate.2 - Unreleased
 
