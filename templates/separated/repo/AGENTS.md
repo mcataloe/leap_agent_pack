@@ -1,10 +1,10 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: repo
-  version: 0.2.0-candidate.2
+  version: 0.2.0-candidate.3
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_agent_pack
-  last_updated: 2026-11-20
+  last_updated: 2026-12-06
   local_modification_notes: Record downstream edits here.
 END_LEAP_AGENT_PACK_TEMPLATE
 -->
@@ -13,7 +13,7 @@ END_LEAP_AGENT_PACK_TEMPLATE
 
 # Repository AGENTS.md
 
-This repository uses LEAP. LEAP Core rules come from the global `AGENTS.md`. If that is not installed, use the combined template or read https://github.com/mcataloe/leap_framework/blob/main/docs/leap-core.md. Say `LEAP help` for the command list. Rules in this file take precedence over LEAP Core for this repository.
+This repository uses LEAP. LEAP Core rules come from the global `AGENTS.md`. If that is not installed, use the combined template or read https://github.com/mcataloe/leap_framework/blob/main/docs/leap-core.md. Say `LEAP help` for the command list. Rules in this file add to or tighten LEAP Core for this repository; they never relax its hard stops, its verification rules, or a program constant.
 
 <!-- LEAP_MANAGED_SECTION_END -->
 

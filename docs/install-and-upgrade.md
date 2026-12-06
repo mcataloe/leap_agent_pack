@@ -24,6 +24,13 @@ Upgrades are manual. Never overwrite project guidance automatically.
 4. Update the metadata version and `last_updated`.
 5. Ask the agent to quote the LEAP Core heading to confirm the file loads.
 
+### From 0.2.0-candidate.2 to 0.2.0-candidate.3
+
+Not a structural change. Markers and the project section are unchanged.
+
+- **Managed section:** replace with the current template's. LEAP Core's Instruction priority now says lower layers may add or tighten rules but never relax a hard stop, honest verification, or a program constant ([program profile](https://github.com/mcataloe/leap_framework/blob/main/docs/program-profile.md)).
+- **Repository files:** if your managed section still says "Rules in this file take precedence over LEAP Core for this repository", replace it with the current template's sentence. If your project section relaxes a LEAP Core hard stop, that rule no longer applies; tighten it or move it to an explicit approval.
+
 ### From 0.2.0-candidate (or earlier) to 0.2.0-candidate.2
 
 This is a breaking change to template structure.
