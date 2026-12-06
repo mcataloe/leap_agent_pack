@@ -42,7 +42,10 @@ Populate the project section:
   environment-promotion workflow. Write TBD plus that question until answered.
 - Orchestration (optional): fill it only if the owner adopts the LEAP
   Orchestrator Pattern; otherwise delete the subsection. Read the tracker's
-  blocked status from its workflow; never invent a status name.
+  blocked status from its workflow; never invent a status name. Record plan
+  gates (for example a design sign-off) only from documented process, with
+  their evidence and approver. With no PR or MR flow, set landing: local and
+  approval-signal: orchestrator. Git-ignore .leap/local.md only, not .leap/.
 
 Editing rules:
 - Edit only the project section. Preserve every marker exactly.
