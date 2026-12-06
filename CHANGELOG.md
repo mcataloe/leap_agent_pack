@@ -2,6 +2,17 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.2.0-candidate.6 - Unreleased
+
+Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate5-to-020-candidate6). Follows the framework's four orchestrator rules.
+
+### Changed
+
+- Repository and combined templates: `max-helpers-per-agent: none` (was 3) plus optional `max-agents-per-work-item` and `max-agents-per-session`, default `none`; the tracker line now maps started, ready-for-review, done, and blocked, with an optional tracker approval bundles line. Population prompts read all four statuses from the tracker's workflow.
+- Orchestrator overlay: the pattern caps work items, not agents, and reports when the runtime ceiling is hit; it resumes existing durable state before starting an item; it moves tracker statuses only through the mapping and approval bundles; after any landing, active work items merge the base branch at their next phase boundary and their claims are re-checked before the next gate.
+- Implementor overlay: merge the base branch at the next phase boundary after anything lands.
+- `docs/native-delegation-adapters.md`: the runtime's concurrency ceiling is usually the binding limit, since the pattern's agent caps default to `none`.
+
 ## 0.2.0-candidate.5 - Unreleased
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate4-to-020-candidate5). Follows the framework's orchestrator pattern revisions.
