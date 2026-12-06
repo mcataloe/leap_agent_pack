@@ -10,7 +10,8 @@ Be the user's single point of contact. Run several ready work items in parallel,
 
 1. Read the repository's `AGENTS.md`: the base branch, the Orchestration settings, and the stop conditions. Read `.leap/local.md` if present, applying only the overrides the pattern allows.
 2. Confirm the runtime can start role agents and how deep they can nest. If it can't, run the work items sequentially and say so.
-3. Propose a ranked intake list (by `intake-ranking`) and get the user's approval. Fill slots only from the approved list, within `max-active-work-items` and `max-waiting-on-user`; propose an updated list when new work appears.
+3. Propose a ranked intake list (by `intake-ranking`) and get the user's approval. Fill slots only from the approved list, within `max-active-work-items` and `max-waiting-on-user`; propose an updated list when new work appears. The pattern caps work items, not agents: agent caps apply only if the repository sets them, and you report when the runtime's own ceiling is hit.
+4. Before starting an item, look for its existing durable state: a handoff file on any local or remote branch, a branch named for it, an open PR or MR, its tracker status and comments, an existing worktree or clone. If any exists, resume that work item after the stale-handoff check; never start a second one.
 
 ## Routing
 
@@ -18,6 +19,8 @@ Be the user's single point of contact. Run several ready work items in parallel,
 - Make sure each handoff is in durable state (repository files, PR, tracker) before routing it.
 - Check every architect's claims against the other active work items before its plan is approved: files, contracts, schemas, migrations, shared number sequences, and shared runtime resources. Order or serialize overlaps, or give each its own resource.
 - Run the repository's `plan-gates` after the plan is approved and before the implementor starts. A changed plan reopens them.
+- After any landing, have each active work item merge the base branch at its next phase boundary, and re-check its claims against what landed before its next gate. Send conflicts back to its architect.
+- Move tracker statuses (started, ready-for-review, done, blocked) only through the repository's mapping. Each move needs approval unless `tracker-approval-bundles` covers it (`intake-start`, `landing-close`); comments are never bundled.
 
 ## Questions
 

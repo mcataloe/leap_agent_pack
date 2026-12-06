@@ -163,11 +163,12 @@ Rules that prevent a real failure in this repository: Architecture, data and mig
 Delete this section unless the repository uses the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md). Personal overrides go in a git-ignored `.leap/local.md`.
 
 - Limits: `max-active-work-items: 3`, `max-waiting-on-user: 3`
-- Helpers: `helper-subagents: auto`, `max-helpers-per-agent: 3`
+- Helpers and agents: `helper-subagents: auto`, `max-helpers-per-agent: none`, `max-agents-per-work-item: none`, `max-agents-per-session: none`
 - Intake: `intake-ranking: {{PRIORITY_SOURCE_THEN_TIE_BREAK_OR_TRACKER_PRIORITY_THEN_OLDEST}}`
 - Plan gates: `{{GATE_EVIDENCE_AND_APPROVER_OR_NONE}}`
 - Landing: `approval-signal: code-host`, `landing: merge-queue-if-available` (with no PR flow: `landing: local` and `approval-signal: orchestrator`; the user publishes)
-- Tracker blocked status: `{{TRACKER_BLOCKED_STATUS_OR_TBD}}`
+- Tracker statuses (started, ready-for-review, done, blocked): `{{TRACKER_STATUSES_OR_TBD}}`
+- Tracker approval bundles: `{{INTAKE_START_LANDING_CLOSE_OR_NONE}}`
 - Decision channel: `{{DECISION_CHANNEL_OR_TRACKER_COMMENT}}`
 - Standing grants: `{{STANDING_GRANTS_OR_NONE}}`
 

@@ -54,7 +54,7 @@ How the optional [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_fr
 - By default a subagent can start subagents of its own up to three layers below the main conversation; `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` changes the limit, and `1` turns nesting off.
 - Subagents cannot use `AskUserQuestion`. Questions come back to the orchestrator in the subagent's result, and the orchestrator asks the user.
 - Resume a role with `SendMessage`; a resumed subagent keeps its conversation history. Each new invocation starts a fresh instance.
-- At least 20 subagents can run at once in a session by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). Count helpers against this when setting `max-active-work-items` and `max-helpers-per-agent`.
+- At least 20 subagents can run at once in a session by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). The pattern's own agent caps default to `none`, so this ceiling is usually the one that binds; when it is hit, agents wait and the orchestrator reports it.
 - Role definitions can live in `.claude/agents/`. Agent teams, where available, are a separate feature; verify rollout and isolation before using them for roles.
 
 **Codex:** orchestrator support is unverified. Run work items sequentially with the same Definition of Done until a trial records how Codex agents nest, resume, and return questions.
