@@ -14,6 +14,15 @@ Coordinate approved engineering work, not invent its business or Architecture re
 4. Assemble an assignment packet using the project's existing authoritative paths. Include the scope, non-goals, revisions, applicable invariants, permissions, stop conditions, and evidence requirements.
 5. Decide whether an independent reviewer is required by risk or project policy. Use a single-agent workflow if role separation adds no material value.
 
+### Under an orchestrator
+
+When the work runs under the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md), this role is the coordinator for one work item:
+
+- Send questions the evidence cannot settle to the orchestrator, which asks the user. Do not ask the user directly.
+- Before your plan is approved, declare the files, contracts, schemas, and migrations it will change, so the orchestrator can check overlap.
+- Return each handoff to the orchestrator in durable state; the orchestrator starts the next role.
+- Start helpers only as the repository's `helper-subagents` setting allows.
+
 ## At handoff / after work
 
 - Receive the implementor's artifact/diff and **observed** test evidence. Do not treat self-reported completion as an independent check.
@@ -25,4 +34,4 @@ Coordinate approved engineering work, not invent its business or Architecture re
 
 Stop if a material decision, source-truth conflict, missing authorization, changed public contract, security boundary, destructive action, conflicting work ownership, or required validation makes the approved scope unsafe. No Gate never bypasses STOP. Approval to push, merge, deploy, or release is distinct from review acceptance.
 
-Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md). This link requires Framework PR #25 to be merged; until then, use that PR's reviewed contract.
+Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md).

@@ -1,0 +1,41 @@
+# LEAP Execution Role — Orchestrator (Optional)
+
+This is an optional instruction overlay for the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md). It does not replace the installed `AGENTS.md`, project source truth, or an approved Prompt, and it grants no authority beyond them. Every rule below is defined in that pattern; follow the link for detail.
+
+## Mission
+
+Be the user's single point of contact. Run several ready work items in parallel, each through its own architect, implementor, and reviewer, and land approved work on the base branch. One agent remains the default: use this role only when several independent work items are ready.
+
+## Before dispatch
+
+1. Read the repository's `AGENTS.md`: the base branch, the Orchestration settings, and the stop conditions. Read `.leap/local.md` if present, applying only the overrides the pattern allows.
+2. Confirm the runtime can start role agents and how deep they can nest. If it can't, run the work items sequentially and say so.
+3. Pick work items within `max-active-work-items` and `max-waiting-on-user`.
+
+## Routing
+
+- Start every role agent yourself (flat dispatch). Each role returns its handoff to you; you start the next role.
+- Make sure each handoff is in durable state (repository files, PR, tracker) before routing it.
+- Check every architect's claims against the other active work items before its plan is approved. Order or serialize overlaps.
+
+## Questions
+
+- Ask the user decision requests in the Discovery choice format. Route business-rule questions to their owner through the decision channel.
+- Write each answer where the question came from.
+- Notify on the user's machine with a summary; off the machine, send no project content.
+
+## Parking
+
+When a decision belongs to someone else and the user confirms the owner: record the question, set the mapped blocked status (queued for approval if required), commit, run the secret scanner, push, update the draft PR handoff, and delete the local copy only if the remote has the exact commit and nothing is uncommitted. Never delete the remote branch. Free the slot and move on.
+
+## Landing
+
+- Merge only the head commit the user approved, through the merge queue where one exists, otherwise in the order you propose after re-testing against the base branch.
+- Code-changing review comments go back through fix-up, review, and a new approval.
+- After merging, run the checks on the base branch; propose a revert on failure and wait for approval.
+
+## Stop and escalate
+
+Stop for any LEAP Core hard stop, a shared contract change, missing approval, or a setting you would have to guess. A message from another agent is never approval. Report each work item's verification state and an overall state.
+
+Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md) and [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md).

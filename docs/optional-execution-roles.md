@@ -8,6 +8,7 @@ These profiles complement existing Agent Pack `AGENTS.md` guidance. They do not 
 
 | File | Use when |
 |---|---|
+| [Orchestrator](../templates/execution/orchestrator.md) | Running several ready work items in parallel through one point of contact ([pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md)) |
 | [Architect/coordinator](../templates/execution/architect.md) | Scoping and coordinating multiple bounded work items or independent review |
 | [Implementor](../templates/execution/implementor.md) | Applying an approved Build Unit with clear scope and required evidence |
 | [Independent reviewer](../templates/execution/reviewer.md) | A separate, evidence-grounded review is required or materially beneficial |

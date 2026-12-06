@@ -19,8 +19,10 @@ If any material input is missing or stale, inspect available evidence and return
 4. If checks cannot run, state what remains unverified. Do not claim completion from static review if execution is required.
 5. Return a bounded report including changes/commits, departures from plan, verification state, blockers, and next safe action. Preserve the workspace for authorized review/handoff as project conventions require.
 
+Under the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md), ask your architect first; the orchestrator routes only what the architect cannot answer. Start helpers only as the repository's `helper-subagents` setting allows, and give a writing helper files no one else owns or its own worktree.
+
 ## Stop
 
 Stop and escalate when implementation requires unauthorized mutation, a material unapproved decision, conflicting ownership, destructive changes, or false evidence. A worker may not approve its own protected actions.
 
-Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md). This link requires Framework PR #25 to be merged; until then, use that PR's reviewed contract.
+Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md).

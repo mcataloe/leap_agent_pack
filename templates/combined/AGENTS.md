@@ -1,7 +1,7 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: combined
-  version: 0.2.0-candidate.3
+  version: 0.2.0-candidate.4
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_agent_pack
   last_updated: 2026-12-06
@@ -155,7 +155,19 @@ Rules that prevent a real failure in this repository: Architecture, data and mig
 
 ## Branches and commits
 
+- Base branch: `{{BASE_BRANCH_OR_TBD}}`
 - `{{BRANCH_PR_OR_COMMIT_RULE_OR_TBD}}`
+
+## Orchestration (optional)
+
+Delete this section unless the repository uses the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md). Personal overrides go in a git-ignored `.leap/local.md`.
+
+- Limits: `max-active-work-items: 3`, `max-waiting-on-user: 3`
+- Helpers: `helper-subagents: auto`, `max-helpers-per-agent: 3`
+- Landing: `approval-signal: code-host`, `landing: merge-queue-if-available`
+- Tracker blocked status: `{{TRACKER_BLOCKED_STATUS_OR_TBD}}`
+- Decision channel: `{{DECISION_CHANNEL_OR_TRACKER_COMMENT}}`
+- Standing grants: `{{STANDING_GRANTS_OR_NONE}}`
 
 <!-- LEAP_PROJECT_SECTION_END -->
 

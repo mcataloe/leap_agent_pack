@@ -18,6 +18,7 @@ context:
     - "dependency_contracts"
   include_only_when_material: true
 role_overlays:
+  orchestrator: "templates/execution/orchestrator.md"
   architect: "templates/execution/architect.md"
   implementor: "templates/execution/implementor.md"
   reviewer: "templates/execution/reviewer.md"

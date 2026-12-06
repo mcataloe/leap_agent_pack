@@ -1,7 +1,7 @@
 <!--
 LEAP_AGENT_PACK_TEMPLATE:
   template: repo-example
-  version: 0.2.0-candidate.3
+  version: 0.2.0-candidate.4
   compatible_leap_framework: ">=0.1.0 <1.0.0"
   source: https://github.com/mcataloe/leap_agent_pack
   last_updated: 2026-12-06
@@ -64,6 +64,7 @@ npm run build
 
 ## Branches and commits
 
+- Base branch: `main`
 - Branch from `main` as `VER-<ticket>-short-name`; one ticket per PR; squash merge.
 
 <!-- LEAP_PROJECT_SECTION_END -->

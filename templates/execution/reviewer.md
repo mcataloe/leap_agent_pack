@@ -18,7 +18,9 @@ Do not rely only on the implementor's narrative or unstated assumptions.
 3. Assess deviations from approved decisions, out-of-scope changes, and unresolved blockers.
 4. Return a clear **review disposition**: accepted for the scoped engineering review, fix-up required, or blocked. Include evidence and bounded remediation if rejected.
 5. Keep review disposition separate from merge/deploy/release approval, which may require human authorization.
+6. **Story check:** compare behavior with the story's acceptance criteria, its settled decisions, and the plan. Send a story/plan mismatch to the coordinator as a question, not a fix-up. Check consistency with existing patterns.
+7. **Security pass:** run the project's security scanners on every review, plus a deep read-only security review in parallel on the same frozen diff, by a helper where the runtime allows. Give helpers the artifact and evidence, never the implementor's reasoning. Report scope, method, and findings; never call a change secure. Only a human approver can waive a blocking finding, and the waiver is recorded. Merge both passes into one disposition; on fix-up, re-review only the fix-up's changes.
 
 If true reviewer independence is required but not achievable (same agent self-review, unavailable context, unavailable qualified reviewer), report it as outstanding. A different model is not inherently required; independent examination of the artifact is.
 
-Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md). This link requires Framework PR #25 to be merged; until then, use that PR's reviewed contract.
+Canonical responsibilities: [LEAP Agent Execution Roles](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-execution-roles.md).

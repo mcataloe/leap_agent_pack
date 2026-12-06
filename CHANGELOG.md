@@ -2,7 +2,20 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
-## 0.2.0-candidate.3 - Unreleased
+## 0.2.0-candidate.4 - Unreleased
+
+Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate3-to-020-candidate4).
+
+### Added
+
+- `templates/execution/orchestrator.md`: optional overlay for the framework's [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md), listed in the manifest, `docs/optional-execution-roles.md`, the README, and the example context manifest.
+- Repository and combined templates: a `Base branch:` line under "Branches and commits", and an optional "Orchestration" subsection with the pattern's settings and defaults. Population prompts read the remote's default branch, ask whether work starts from another branch, and fill the Orchestration subsection only when the owner adopts the pattern.
+- `docs/native-delegation-adapters.md`: "Orchestrator pattern adapters" for Claude Code (flat dispatch, nesting depth, questions returned to the orchestrator, resuming, concurrency), Codex (unverified; sequential), code hosts (author self-approval, merge queue availability, head-commit guard), and notifications.
+
+### Changed
+
+- Architect, implementor, and reviewer overlays: guidance under an orchestrator; the reviewer adds the story check and a parallel security pass. Removed the stale note that their framework link needed Framework PR #25.
+
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate2-to-020-candidate3).
 

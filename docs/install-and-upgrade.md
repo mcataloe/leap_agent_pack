@@ -24,6 +24,13 @@ Upgrades are manual. Never overwrite project guidance automatically.
 4. Update the metadata version and `last_updated`.
 5. Ask the agent to quote the LEAP Core heading to confirm the file loads.
 
+### From 0.2.0-candidate.3 to 0.2.0-candidate.4
+
+Additive. Markers, the managed section, and LEAP Core are unchanged. Nothing to do unless you want the new slots or the orchestrator pattern.
+
+- **Repository files:** optionally add the `Base branch:` line under "Branches and commits". Add the "Orchestration (optional)" subsection only if the repository adopts the [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md); personal overrides go in a git-ignored `.leap/local.md`.
+- **Execution overlays:** `templates/execution/orchestrator.md` is new; the architect, implementor, and reviewer overlays gain orchestrator, story-check, and security-pass guidance.
+
 ### From 0.2.0-candidate.2 to 0.2.0-candidate.3
 
 Not a structural change. Markers and the project section are unchanged.
