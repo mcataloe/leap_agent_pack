@@ -2,6 +2,25 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.2.0-candidate.5 - Unreleased
+
+Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate4-to-020-candidate5). Follows the framework's orchestrator pattern revisions.
+
+### Added
+
+- Repository and combined templates: `intake-ranking` and plan-gates lines in the optional Orchestration subsection, and the `landing: local` option (with `approval-signal: orchestrator`) for repositories with no PR flow. Population prompts record plan gates only from documented process and git-ignore `.leap/local.md` only.
+- `.gitignore`: ignores `__pycache__/` and compiled Python files.
+
+### Changed
+
+- Orchestrator overlay: an intake list the user approves; plan gates before the implementor; local landing where the user publishes; parking that pushes whenever a shared remote exists, uses a committed `.leap/handoffs/` file without a PR, and asks before pushing when no secret scanner is available.
+- Architect overlay: claims include shared number sequences and shared runtime resources.
+- Reviewer overlay: scanners that run only in CI are reported as pending; local substitutes are reported as substitutes.
+
+### Removed
+
+- `scripts/__pycache__/check_pack.cpython-313.pyc`, committed by mistake in candidate.4.
+
 ## 0.2.0-candidate.4 - Unreleased
 
 Not breaking. See [Install, Upgrade, and Customize](docs/install-and-upgrade.md#from-020-candidate3-to-020-candidate4).
