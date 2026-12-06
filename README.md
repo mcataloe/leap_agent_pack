@@ -12,7 +12,7 @@ Everything else in LEAP (Charter, Recon, Prompt, LHS, Cleanup, Skills, routing) 
 ## Current version
 
 ```text
-Agent Pack: 0.2.0-candidate.3 (unreleased; no tag)
+Agent Pack: 0.2.0-candidate.4 (unreleased; no tag)
 Compatible LEAP Framework: >=0.1.0 <1.0.0
 ```
 
@@ -86,6 +86,7 @@ Instructions are requests; enforced checks are guardrails. Pair the templates wi
 Opt-in guidance. None of it changes the managed section, enables native delegation, or replaces the project's work tracker. Small tasks need none of it.
 
 - [Execution role overlays](docs/optional-execution-roles.md): architect, implementor, and independent-reviewer overlays plus an example context manifest, for work split across roles or sessions.
+- [Orchestrator overlay](templates/execution/orchestrator.md): one agent as the user's point of contact, running several work items in parallel ([pattern](https://github.com/mcataloe/leap_framework/blob/main/docs/agent-orchestration.md)). Adapter notes are in [native delegation adapters](docs/native-delegation-adapters.md#orchestrator-pattern-adapters).
 - [Execution continuity](docs/execution-continuity.md): cross-session handoffs, independent review evidence, and lesson promotion.
 - [Native delegation adapters](docs/native-delegation-adapters.md): Codex and Claude Code subagent policy. Validate against the installed runtime before relying on it.
 
