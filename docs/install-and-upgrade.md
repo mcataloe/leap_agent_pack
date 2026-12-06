@@ -24,6 +24,13 @@ Upgrades are manual. Never overwrite project guidance automatically.
 4. Update the metadata version and `last_updated`.
 5. Ask the agent to quote the LEAP Core heading to confirm the file loads.
 
+### From 0.2.0-candidate.4 to 0.2.0-candidate.5
+
+Additive. Markers, the managed section, and LEAP Core are unchanged.
+
+- **Repository files that use the Orchestration subsection:** optionally add the `intake-ranking` and plan-gates lines. A repository with no PR or MR flow sets `landing: local` with `approval-signal: orchestrator`; the user publishes the base branch. Git-ignore `.leap/local.md` only, not `.leap/`, so `.leap/handoffs/` files can be committed.
+- **Execution overlays:** the orchestrator, architect, and reviewer overlays cover the intake list, plan gates, local landing, parking without a PR, wider claims, and scanners that run only in CI.
+
 ### From 0.2.0-candidate.3 to 0.2.0-candidate.4
 
 Additive. Markers, the managed section, and LEAP Core are unchanged. Nothing to do unless you want the new slots or the orchestrator pattern.

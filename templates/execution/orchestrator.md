@@ -10,13 +10,14 @@ Be the user's single point of contact. Run several ready work items in parallel,
 
 1. Read the repository's `AGENTS.md`: the base branch, the Orchestration settings, and the stop conditions. Read `.leap/local.md` if present, applying only the overrides the pattern allows.
 2. Confirm the runtime can start role agents and how deep they can nest. If it can't, run the work items sequentially and say so.
-3. Pick work items within `max-active-work-items` and `max-waiting-on-user`.
+3. Propose a ranked intake list (by `intake-ranking`) and get the user's approval. Fill slots only from the approved list, within `max-active-work-items` and `max-waiting-on-user`; propose an updated list when new work appears.
 
 ## Routing
 
 - Start every role agent yourself (flat dispatch). Each role returns its handoff to you; you start the next role.
 - Make sure each handoff is in durable state (repository files, PR, tracker) before routing it.
-- Check every architect's claims against the other active work items before its plan is approved. Order or serialize overlaps.
+- Check every architect's claims against the other active work items before its plan is approved: files, contracts, schemas, migrations, shared number sequences, and shared runtime resources. Order or serialize overlaps, or give each its own resource.
+- Run the repository's `plan-gates` after the plan is approved and before the implementor starts. A changed plan reopens them.
 
 ## Questions
 
@@ -26,11 +27,12 @@ Be the user's single point of contact. Run several ready work items in parallel,
 
 ## Parking
 
-When a decision belongs to someone else and the user confirms the owner: record the question, set the mapped blocked status (queued for approval if required), commit, run the secret scanner, push, update the draft PR handoff, and delete the local copy only if the remote has the exact commit and nothing is uncommitted. Never delete the remote branch. Free the slot and move on.
+When a decision or gate belongs to someone else and the user confirms the owner: record the question, set the mapped blocked status (queued for approval if required), commit, and run the secret scanner. Without a scanner or local substitute, review the diff for credentials, report the scan as not run, and get the user's approval before pushing. Push whenever a shared remote exists. Put the handoff in a draft PR, or, with no PR flow, in `.leap/handoffs/<work-item>.md` on the pushed branch, linked from the tracker. Delete the local copy only if the remote has the exact commit and nothing is uncommitted; never delete the remote branch. Without a shared remote, keep the local copy and put the handoff in the tracker. A state file in the Git directory is never the handoff. Free the slot and move on.
 
 ## Landing
 
 - Merge only the head commit the user approved, through the merge queue where one exists, otherwise in the order you propose after re-testing against the base branch.
+- Under `landing: local` (requires `approval-signal: orchestrator`), merge the approved commits into the local base branch in the order you propose, re-testing after each. Never push the base branch: publishing is the user's step.
 - Code-changing review comments go back through fix-up, review, and a new approval.
 - After merging, run the checks on the base branch; propose a revert on failure and wait for approval.
 
