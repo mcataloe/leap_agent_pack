@@ -2,6 +2,16 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.3.0-candidate.1 - Unreleased
+
+Not breaking. From the orchestrator trial of 2026-12-06; follows framework 0.3.0-candidate.1.
+
+### Changed
+
+- `docs/native-delegation-adapters.md`, No-regression trial: step 1's plans may seed step 2; the user's answers carry over, approvals are asked again.
+- Claude Code adapter: each role confirms it is in its work item's worktree before its first edit, with no absolute-path workaround. `EnterWorktree` from a subagent is recorded as unverified until a trial runs it.
+- Orchestrator overlay: decision-request rounds, approval requests that name what they cover, and the worktree check. Implementor overlay: the worktree check.
+
 ## 0.2.0 - 2026-12-06
 
 ### 0.2.0-candidate.7

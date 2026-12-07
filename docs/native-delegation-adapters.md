@@ -56,6 +56,7 @@ How the optional [LEAP Orchestrator Pattern](https://github.com/mcataloe/leap_fr
 - Resume a role with `SendMessage`; a resumed subagent keeps its conversation history. Each new invocation starts a fresh instance.
 - At least 20 subagents can run at once in a session by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). The pattern's own agent caps default to `none`, so this ceiling is usually the one that binds; when it is hit, agents wait and the orchestrator reports it.
 - Role definitions can live in `.claude/agents/`. Agent teams, where available, are a separate feature; verify rollout and isolation before using them for roles.
+- Before its first edit, each role confirms it is in its work item's worktree: the working directory and branch match its handoff. If not, it stops and reports; it never works around a wrong directory with absolute paths into another checkout. Unverified: whether a subagent can use `EnterWorktree` to switch into its worktree. Record it as unverified until a trial runs it, as for nesting.
 
 **Codex:** orchestrator support is unverified. Run work items sequentially with the same Definition of Done until a trial records how Codex agents nest, resume, and return questions.
 
@@ -75,7 +76,7 @@ Worker result: changed files / observations; tests actually executed with result
 
 ## No-regression trial
 
-1. **Recon:** two independent read-only investigations; no mutations.
+1. **Recon:** two independent read-only investigations; no mutations. Step 1's plans may seed step 2. The user's answers carry over; approvals do not, and are asked again in step 2, naming what they cover.
 2. **Implementation:** two independent, disjoint areas under an explicitly approved Build Unit; verify integration and tests.
 3. **Negative:** same-file edits, unknown authorization, missing subagent capability, and unsupported model effort must **not** silently proceed as parallel authorized work.
 4. Compare accepted outcomes, retries, wall time, and full token/inference/human review cost against sequential baseline.
