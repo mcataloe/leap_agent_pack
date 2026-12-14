@@ -2,6 +2,14 @@
 
 All notable LEAP Agent Pack changes are documented here.
 
+## 0.3.0-candidate.2 - Unreleased
+
+### Changed
+
+- Sync the managed Core in the combined and global templates with Framework 0.5.0. Plan → Do → Check applies to every assignment, including delegated work.
+- Carry proactive follow-ups in the regular handoff as drafts by default. Framework guidance defines setting precedence and verification of companion identity.
+- Link the architect, implementor, and reviewer overlays to the Framework procedure for raising material objections between Plan, Do, and Check.
+
 ## 0.3.0-candidate.1 - Unreleased
 
 Not breaking. From the orchestrator trial of 2026-12-06; follows framework 0.3.0-candidate.1.
